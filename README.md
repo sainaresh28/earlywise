@@ -194,6 +194,18 @@ ml-service/    Not published here (private). Evidence is in docs/ml/
 
 Copyright (c) 2026 Sai Naresh (MEDSKD Labs). **All rights reserved.** The code is public so reviewers can read and evaluate it. Copying, reusing, modifying or redistributing any part of it needs written permission. See [LICENSE](LICENSE). To ask for permission, open an issue in this repository.
 
+## Screenshots
+
+Mobile views of the live prototype. All data shown is synthetic.
+
+**Public site:** the landing experience, the guided demo, and the product story.
+
+<p align="center"><img src="docs/screenshots/public-site-mobile.jpg" alt="EARLYWISE public site on mobile: landing, guided demo, problem, features and footer" width="720" /></p>
+
+**Application:** My day, Case Registry, Work Queues, Agent Desk, Delay Map and the patient portal.
+
+<p align="center"><img src="docs/screenshots/staff-console-mobile.jpg" alt="EARLYWISE application on mobile: My day, Case Registry, Work Queues, Agent Desk, Delay Map and patient portal" width="720" /></p>
+
 ---
 
 <div align="center">
