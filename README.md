@@ -50,18 +50,30 @@ EARLYWISE applies reliability engineering to patient journeys. It does not diagn
 ## How a case moves
 
 ```mermaid
-flowchart TD
-    A["1 Result issued"] --> B["2 Patient notified"]
-    B --> C["3 Patient acknowledged<br/>(teach-back)"]
-    C --> D["4 Clinician reviewed"]
-    D --> E["5 Confirmatory testing<br/>(where clinically required)"]
-    E --> F["6 Referral made"]
-    F --> G["7 Referral accepted"]
-    G -->|"rejected: reason required"| F
-    G --> H["8 Appointment booked"]
-    H --> I["9 Appointment attended"]
-    I --> J["10 Care started"]
-    J --> K["11 Closed<br/>clinician sign-off + evidence"]
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 48}} }%%
+flowchart LR
+    subgraph G1["Reach the patient"]
+        direction TB
+        A["1 · Result issued"] --> B["2 · Patient notified"] --> C["3 · Patient acknowledged<br/>teach-back"]
+    end
+    subgraph G2["Review and refer"]
+        direction TB
+        D["4 · Clinician reviewed"] --> E["5 · Confirmatory testing<br/>where clinically required"] --> F["6 · Referral made"] --> G["7 · Referral accepted"]
+        G -. "rejected: reason required" .-> F
+    end
+    subgraph G3["Deliver care and close"]
+        direction TB
+        H["8 · Appointment booked"] --> I["9 · Appointment attended"] --> J["10 · Care started"] --> K["11 · Closed<br/>clinician sign-off + evidence"]
+    end
+    G1 ==> G2 ==> G3
+
+    classDef step fill:#E8F6FB,stroke:#2C7DA0,color:#0B2E4A,stroke-width:1px;
+    classDef done fill:#0B2E4A,stroke:#0B2E4A,color:#FFFFFF,stroke-width:2px;
+    class A,B,C,D,E,F,G,H,I,J step;
+    class K done;
+    style G1 fill:#F4FAFD,stroke:#8FD3EA,color:#0B2E4A
+    style G2 fill:#F4FAFD,stroke:#8FD3EA,color:#0B2E4A
+    style G3 fill:#F4FAFD,stroke:#8FD3EA,color:#0B2E4A
 ```
 
 Each stage has one owner and a time limit by urgency tier. A clock turns to **Warning at 75%** (the owner is told) and **Breached at 100%** (supervisors are told; urgent cases enter a Human Escalation Queue). Skipping a stage needs a documented reason. Closed is terminal: a reopened loop becomes a new linked case.
@@ -69,17 +81,34 @@ Each stage has one owner and a time limit by urgency tier. A clock turns to **Wa
 ### When a patient goes quiet
 
 ```mermaid
-flowchart TD
-    S["Stall detected<br/>clock breach, no acknowledgement, or missed appointment"] --> A1["Attempt 1<br/>patient's preferred channel"]
-    A1 --> Q{"Patient responds?"}
-    Q -->|yes| R["Patient taps a reason"]
-    R --> P["Owner alerted, reason-specific response proposed"]
-    P --> D["Coordinator accepts, edits or overrides"]
-    Q -->|no| W["Wait (24 h by default)"]
-    W --> A2["Attempt 2<br/>other channel"]
-    A2 --> Q2{"Still silent?"}
-    Q2 -->|yes| H["Human Escalation Queue<br/>documented outcome"]
-    Q2 -->|no| R
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 24, "rankSpacing": 36}} }%%
+flowchart LR
+    subgraph TOP[" "]
+        direction LR
+        S["Stall detected<br/>breach · no reply · missed visit"] --> A1["Attempt 1<br/>preferred channel"] --> Q{"Patient<br/>responds?"}
+    end
+    subgraph BOTTOM[" "]
+        direction LR
+        R["Patient taps<br/>a reason"] --> P["Owner alerted,<br/>response proposed"] --> D["Coordinator accepts,<br/>edits or overrides"]
+    end
+    subgraph QUIET[" "]
+        direction LR
+        W["Wait<br/>24 h default"] --> A2["Attempt 2<br/>other channel"] --> Q2{"Still<br/>silent?"}
+    end
+    Q -- yes --> R
+    Q -- no --> W
+    Q2 -- no --> R
+    Q2 -- yes --> H["Human Escalation Queue<br/>documented outcome"]
+
+    classDef step fill:#E8F6FB,stroke:#2C7DA0,color:#0B2E4A,stroke-width:1px;
+    classDef ask fill:#FFF4D6,stroke:#E0A800,color:#4A3500,stroke-width:1px;
+    classDef human fill:#0B2E4A,stroke:#0B2E4A,color:#FFFFFF,stroke-width:2px;
+    class S,A1,R,P,W,A2 step;
+    class Q,Q2 ask;
+    class D,H human;
+    style TOP fill:none,stroke:none
+    style BOTTOM fill:none,stroke:none
+    style QUIET fill:none,stroke:none
 ```
 
 Every attempt, proposal and decision is an audit event.
@@ -139,6 +168,43 @@ EARLYWISE is built so that it **cannot** overreach.
 ## Architecture
 
 The front end talks to a Node.js API backed by MongoDB. Every case change goes through one transactional write path that appends a signed audit event. A scheduler drives clocks, reminders and stall handling, an outbox delivers email and Telegram messages, and an optional ML service only ever suggests. The full contract is in [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) and [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md). To see it working, open the live prototype and choose **Watch Patient Zero**.
+
+```mermaid
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 22, "rankSpacing": 50}} }%%
+flowchart LR
+    PT["Patients<br/>Patient Link · My care · Telegram"]
+    ST["Staff<br/>six roles"]
+    AU["Auditors<br/>public closure receipt"]
+    FE["Web app · React PWA<br/>public site · staff console<br/>portal · Case Lab · guided demo"]
+    subgraph API["API · Node.js, Express, TypeScript"]
+        direction TB
+        AC["Access control<br/>state machine · closure rules"]
+        WR["One write path<br/>validate · sign · store"]
+        SC["Scheduler<br/>clocks · reminders · stalls"]
+        AG["Care Loop Agent<br/>proposes, a person approves"]
+        AC --> WR
+        SC --> WR
+        AG --> WR
+    end
+    DB[("MongoDB<br/>cases · signed audit chain")]
+    OB["Outbox<br/>retries and back-off"]
+    MS["Brevo email<br/>Telegram bot"]
+    ML["ML service<br/>suggests only"]
+
+    PT --> FE
+    ST --> FE
+    AU --> FE
+    FE ==> AC
+    WR --> DB
+    SC --> OB --> MS
+    AG -.-> ML
+
+    classDef box fill:#E8F6FB,stroke:#2C7DA0,color:#0B2E4A,stroke-width:1px;
+    classDef core fill:#0B2E4A,stroke:#0B2E4A,color:#FFFFFF,stroke-width:2px;
+    class PT,ST,AU,FE,AC,SC,AG,OB,ML,MS box;
+    class WR,DB core;
+    style API fill:#F4FAFD,stroke:#8FD3EA,color:#0B2E4A
+```
 
 A temporary **Mock | Real** switch lets the same front end run against either an in-browser synthetic engine (no backend needed) or the live API, so the product can be explored with or without infrastructure.
 
