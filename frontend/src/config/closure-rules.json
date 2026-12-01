@@ -1,0 +1,7 @@
+[
+  {"closure_type":"CARE_RECEIVED","required_evidence":["attendance_record","care_start_record"],"clinical_justification":"Documented attendance and a care-start record confirm the loop reached care."},
+  {"closure_type":"INFORMED_DECLINE","required_evidence":["conversation_note","teach_back_passed","clinician_note"],"clinical_justification":"A human records the informed decision after checking understanding."},
+  {"closure_type":"CLINICALLY_SUPERSEDED","required_evidence":["clinician_note"],"clinical_justification":"A clinician documents why a new decision supersedes this case."},
+  {"closure_type":"TRANSFERRED_OUT","required_evidence":["receiving_provider_acceptance"],"clinical_justification":"The receiving provider has accepted responsibility."},
+  {"closure_type":"UNREACHABLE_ESCALATED","required_evidence":["three_attempts_two_channels","clinician_sign_off"],"clinical_justification":"Multiple outreach attempts and clinician sign-off document the escalation."}
+]

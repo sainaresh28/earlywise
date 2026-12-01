@@ -1,0 +1,9 @@
+import type { TransitionInput, TransitionResult } from './types';
+import { STAGES } from './types';
+import { simNow } from '@/lib/simClock';
+
+export function transitionCase(input: TransitionInput): TransitionResult { const currentIndex = STAGES.indexOf(input.caseRecord.stage); const nextIndex = STAGES.indexOf(input.toStage); if (input.caseRecord.stage === 'CLOSED') return { ok:false, error:'Closed cases are terminal.' }; if (nextIndex < 0) return { ok:false, error:'Unknown stage.' }; if (input.toStage === 'CLOSED') { const complete = (input.evidence ?? input.caseRecord.evidence).every((item) => item.attached) && (input.evidence ?? input.caseRecord.evidence).length > 0; if (input.actorRole === 'system') return { ok:false, error:'The system actor can never close a case.' }; if (input.actorRole !== 'clinician') return { ok:false, error:'A clinician role must sign off closure.' }; if (!complete) return { ok:false, error:'Complete evidence is required before closure.' }; }
+  const skipped = nextIndex > currentIndex + 1;
+  if (skipped && !input.reason) return { ok:false, error:'A documented reason is required to skip a stage.' };
+  if (input.toStage === 'CLINICIAN_REVIEWED' && currentIndex > STAGES.indexOf('REFERRAL_MADE') && !input.reason) return { ok:false, error:'A rejected referral must include a mandatory reason.' };
+  const now = simNow().toISOString(); const updated = structuredClone(input.caseRecord); const current = updated.stageHistory[updated.stageHistory.length - 1]; if (current) current.exitedAt = now; updated.stage = input.toStage; updated.currentStageStartedAt = now; updated.stageHistory.push({ stage:input.toStage, enteredAt:now, owner:updated.owner, reason:input.reason }); if (input.evidence) updated.evidence = input.evidence; return { ok:true, caseRecord:updated, event:updated.stageHistory[updated.stageHistory.length - 1] }; }

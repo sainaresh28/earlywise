@@ -1,0 +1,237 @@
+[
+  {
+    "n": 1,
+    "file": "v-da6db27d.mp3",
+    "text": "One screening result. Six people. One patient. This is the real Early wise workspace, running on invented data. We will follow one abnormal result for Amina through the dashboards of the people who handle it, and see what happens when real life gets in the way."
+  },
+  {
+    "n": 2,
+    "file": "v-82f90d96.mp3",
+    "text": "Nadia, the care coordinator, starts here. The case registry is every open result in one place. Each one has a single accountable owner and a clock. A new abnormal breast screening result has just come in for Amina."
+  },
+  {
+    "n": 3,
+    "file": "v-dd65de88.mp3",
+    "text": "The case page shows the whole loop. Eleven stages from result issued to care started, with who owns each one and how long it has been there. Nothing about this case lives in anyone's head."
+  },
+  {
+    "n": 4,
+    "file": "v-f1d24773.mp3",
+    "text": "One owner, one clock. Nadia owns the case and the clock is already running. If she is away, anyone can take it over, and the change is logged."
+  },
+  {
+    "n": 5,
+    "file": "v-94073d4f.mp3",
+    "text": "Nadia tells Amina, in plain language. Moving the case to “patient notified” sends a short, calm message. Amina gets a secure link by email. Nobody needs an app, and consent is checked first."
+  },
+  {
+    "n": 6,
+    "file": "v-fe7e42f7.mp3",
+    "text": "Amina's phone. This is what Amina sees: what the result means, what happens next, and a question to check she understood. It is available in more than one language and can be read aloud."
+  },
+  {
+    "n": 7,
+    "file": "v-c05fb91d.mp3",
+    "text": "Two days later. Two days pass. Amina has not replied. Nobody has to remember to check. The tracking engine warned Nadia at 75 percent of the clock and sent Amina a reminder on her second channel."
+  },
+  {
+    "n": 8,
+    "file": "v-f7ecd9d8.mp3",
+    "text": "A day after that. The clock is breached, so the case escalates. The case lands in the Overdue queue and an escalation is raised. An urgent case can never sit silently. People, not rules, decide what happens next."
+  },
+  {
+    "n": 9,
+    "file": "v-4c95855f.mp3",
+    "text": "Amina opens the link and answers the check. She picks the statement that is correct. A tap on “I understand” would not prove anything, so this teach back confirms she actually understood. The server checks the answer."
+  },
+  {
+    "n": 10,
+    "file": "v-b0f032a2.mp3",
+    "text": "Then she tells us what is in the way. Patients stall for human reasons. Amina picks “I cannot afford it or I am unsure about coverage”. One tap turns a silent drop-out into a problem someone can own."
+  },
+  {
+    "n": 11,
+    "file": "v-32810f25.mp3",
+    "text": "Priya, the navigator, gets the stall. Priya's own dashboard shows Amina's reason and a proposed response. The system proposes. A person decides. Nothing reaches the patient until Priya says so."
+  },
+  {
+    "n": 12,
+    "file": "v-7179848d.mp3",
+    "text": "Priya accepts the proposal. Accepting sends Amina a plain-language message about coverage help and logs who decided. She could also edit the message or override it with a reason."
+  },
+  {
+    "n": 13,
+    "file": "v-88621855.mp3",
+    "text": "Priya asks the clinician a question. Does Amina need a biopsy before the insurance check? Questions go to a clinician with a response clock, so cross-provider help does not depend on a hallway chat."
+  },
+  {
+    "n": 14,
+    "file": "v-1eb3cebf.mp3",
+    "text": "Doctor Santos sees it on his own dashboard. The question is waiting under his Consultations, with the case and how long he has to answer. Clinicians answer in plain words and the asker is notified."
+  },
+  {
+    "n": 15,
+    "file": "v-abf766ef.mp3",
+    "text": "He answers, and Priya is told. The answer is attached to the case and shown to Amina in her own dashboard. Everyone works from the same record."
+  },
+  {
+    "n": 16,
+    "file": "v-d017e1f4.mp3",
+    "text": "Confirmatory testing: a biopsy is ordered. Doctor Santos reviews the case and orders the biopsy. The laboratory system reports it as expected in 72 hours, so the case now tracks a result that has not arrived yet."
+  },
+  {
+    "n": 17,
+    "file": "v-e0bf89df.mp3",
+    "text": "Five days later. The biopsy report is late. It cannot hide. Two days past its expected time, the pending result joins the Delayed queue, the laboratory is chased, and the patient is told the result is delayed."
+  },
+  {
+    "n": 18,
+    "file": "v-9252403c.mp3",
+    "text": "The result arrives and the clock restarts. Nadia records the arrival. The stage clock starts now, so waiting for a lab can never be confused with waiting for a person."
+  },
+  {
+    "n": 19,
+    "file": "v-c101ddf2.mp3",
+    "text": "The referral is watched end to end. Referral made, accepted, appointment booked. The monitor shows each referral's step and how long it has been waiting, so a handoff cannot vanish between clinics."
+  },
+  {
+    "n": 20,
+    "file": "v-f1d7835a.mp3",
+    "text": "A promise both sides can see. Nadia records what the team promised Amina, with a due date. It appears in the patient's own dashboard, and a broken promise is visible to everyone."
+  },
+  {
+    "n": 21,
+    "file": "v-6ac9db4a.mp3",
+    "text": "Amina's own dashboard. After signing in she sees her next step in plain words, who owns her case, what her team promised, and can rate her confidence, ask a question, or ask to talk to a person."
+  },
+  {
+    "n": 22,
+    "file": "v-fe4fc9e4.mp3",
+    "text": "Appointment day. Amina cannot get away from work. She misses the appointment. The case does not quietly close or wait. It is flagged as a stall with a reason, and the proposed response is already waiting for a person."
+  },
+  {
+    "n": 23,
+    "file": "v-85dc18da.mp3",
+    "text": "Priya offers an evening slot. She accepts the proposal to offer a tele consult or evening time. Amina chooses a slot and attends on Thursday evening."
+  },
+  {
+    "n": 24,
+    "file": "v-aa58e662.mp3",
+    "text": "Care started. Only a clinician can close. The system will not close a case on silence. Doctor Santos signs off against the closure type's required evidence: attendance and a care-start record, verified by the system."
+  },
+  {
+    "n": 25,
+    "file": "v-3b464e05.mp3",
+    "text": "Every step is in a signed audit trail. Each event is hashed together with the one before it. Open the audit trail and every action, by whom and when, is there."
+  },
+  {
+    "n": 26,
+    "file": "v-455b561b.mp3",
+    "text": "One click proves it has not been edited. Verifying recomputes the whole chain. If anyone had changed an event, it would fail at that exact point and every later event would fail too."
+  },
+  {
+    "n": 27,
+    "file": "v-526e0435.mp3",
+    "text": "Anyone can check the closure receipt. A public link proves this loop closed and that its record is intact, with no patient details on the page. A patient, an auditor or a funder can check it."
+  },
+  {
+    "n": 28,
+    "file": "v-9c0f7234.mp3",
+    "text": "Now the same case, done right. Same patient, same result, same rules. Let us replay it. Another abnormal result for Amina arrives. Nadia is the owner again, and the clock starts. This time, nothing goes wrong."
+  },
+  {
+    "n": 29,
+    "file": "v-43bb23d0.mp3",
+    "text": "Notified, and she answers within the hour. Amina opens her link, passes the teach back, and the case moves to acknowledged on its own. No reminder needed, no escalation, and the clock stops."
+  },
+  {
+    "n": 30,
+    "file": "v-8be48381.mp3",
+    "text": "Clinician review, referral and acceptance, on time. Doctor Santos reviews it the same day. The referral is made and accepted by the receiving clinic with an owner at each step, so the handoff is never orphaned."
+  },
+  {
+    "n": 31,
+    "file": "v-34555851.mp3",
+    "text": "Booked and attended. Quiet, and on schedule. The engine only sent the reminders it needed to. This is what the product looks like when it works: fewer escalations, fewer phone calls, and a patient who feels looked after."
+  },
+  {
+    "n": 32,
+    "file": "v-4a98edcd.mp3",
+    "text": "Closed with evidence, again. Same closure rule, same signed evidence, same verifiable receipt. The only difference between the two cases was the number of people who had to step in."
+  },
+  {
+    "n": 33,
+    "file": "v-34e94a3b.mp3",
+    "text": "Two loops for one patient, both closed. One needed rescue and one did not. Both ended with a documented, verifiable close. That is the point: no result without an owner, a clock and an ending."
+  },
+  {
+    "n": 34,
+    "file": "v-38fbcde4.mp3",
+    "text": "Everyone starts the day on their own page. My day ranks what to do first by urgency and how close each clock is to its limit. The coordinator, clinician, navigator and nurse each see their own work."
+  },
+  {
+    "n": 35,
+    "file": "v-2f772336.mp3",
+    "text": "Patients, consent and their own login. Coordinators add patients with their language, preferred channel and consent. Patients get their own dashboard to complete a profile, see next steps and ask questions."
+  },
+  {
+    "n": 36,
+    "file": "v-bb2ab4a3.mp3",
+    "text": "The agent suggests. Humans decide. The Care Loop Agent reads the queue and proposes the next best action, with its reasons. Every proposal is accepted, edited or rejected by a person, and every choice is logged."
+  },
+  {
+    "n": 37,
+    "file": "v-cca00e17.mp3",
+    "text": "Maya, the quality lead, sees where loops leak. The delay map shows which handoffs are slowest across all cases, by result type, urgency and language, with small groups hidden to protect privacy. It ranks handoffs, never people."
+  },
+  {
+    "n": 38,
+    "file": "v-0ab7ea2b.mp3",
+    "text": "Blameless loop reviews and fixes that must prove themselves. Each leak gets a short review of what happened and which system factors contributed. A fix is linked to the handoff it targets and measured before and after."
+  },
+  {
+    "n": 39,
+    "file": "v-9cde5d9e.mp3",
+    "text": "Why patients stall, in their own words. Stall reasons are counted by result type and language group, so the team can see which barriers cost the most patients, and which communities need a different approach."
+  },
+  {
+    "n": 40,
+    "file": "v-ce836061.mp3",
+    "text": "Maya runs a simulation. She presses Run. The system replays a synthetic cohort twice, once with baseline care and once with the loop closed, using a fixed seed so the numbers are reproducible."
+  },
+  {
+    "n": 41,
+    "file": "v-63f2427d.mp3",
+    "text": "Baseline versus with-system, side by side. Closure, delays and stall reasons are compared, with an equity view by language group and a plain statement of what the simulation does not prove. Same seed, same numbers, every time."
+  },
+  {
+    "n": 42,
+    "file": "v-e42f6757.mp3",
+    "text": "Upload last year's results. Nadia chooses a C S V of past results. It is read inside the browser, so nothing leaves the computer, and the rows appear right here."
+  },
+  {
+    "n": 43,
+    "file": "v-4ae940d7.mp3",
+    "text": "Then she runs the scan. One click replays every row against the allowed time at each handoff and counts what never reached a documented ending."
+  },
+  {
+    "n": 44,
+    "file": "v-eb6a8ea2.mp3",
+    "text": "It shows exactly where results were lost. How many never reached closure, the biggest leaking handoff, and a handoff-by-handoff breakdown, all without changing anyone's workflow."
+  },
+  {
+    "n": 45,
+    "file": "v-8bb06b1a.mp3",
+    "text": "A safe sandbox for your own cases. Reviewers can enter any case and move the clock to watch warnings, reminders and escalations fire, without touching live data."
+  },
+  {
+    "n": 46,
+    "file": "v-c73c38ff.mp3",
+    "text": "Alex, the administrator, keeps it running. Team accounts and roles, the scheduler that fires reminders, email and Telegram delivery, and the machine-learning service status are all visible. Administrators see configuration, not patient cases."
+  },
+  {
+    "n": 47,
+    "file": "v-3d6e88c0.mp3",
+    "text": "That is the whole loop. Every result gets an owner, a clock, a message the patient understood, a human decision when it stalls, and a verified ending. Six deliverables, one connected product."
+  }
+]

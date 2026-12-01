@@ -1,0 +1,24 @@
+{
+  "brand": {"name":"EARLYWISE","byline":"by MEDSKD Labs","tagline":"Smarter Decisions. Earlier Prevention."},
+  "hero": {"headline":"Every result gets an owner, a clock, and a verified ending.","subhead":"EARLYWISE brings reliability engineering to patient journeys, so no actionable screening result is lost between the lab and the care."},
+  "stages": [
+    {"key":"RESULT_ISSUED","label":"Result issued","owner":"Laboratory","clock":"Same day"},
+    {"key":"PATIENT_NOTIFIED","label":"Patient notified","owner":"Coordinator","clock":"24 hours"},
+    {"key":"PATIENT_ACKNOWLEDGED","label":"Patient acknowledged","owner":"Patient navigator","clock":"72 hours"},
+    {"key":"CLINICIAN_REVIEWED","label":"Clinician reviewed","owner":"Clinician","clock":"3 days"},
+    {"key":"CONFIRMATORY_TESTING","label":"Confirmatory testing","owner":"Coordinator","clock":"14 days"},
+    {"key":"REFERRAL_MADE","label":"Referral made","owner":"Clinician","clock":"3 days"},
+    {"key":"REFERRAL_ACCEPTED","label":"Referral accepted","owner":"Coordinator","clock":"5 days"},
+    {"key":"APPOINTMENT_BOOKED","label":"Appointment booked","owner":"Coordinator","clock":"7 days"},
+    {"key":"APPOINTMENT_ATTENDED","label":"Appointment attended","owner":"Patient navigator","clock":"30 days"},
+    {"key":"CARE_STARTED","label":"Care started","owner":"Clinician","clock":"14 days"},
+    {"key":"CLOSED","label":"Closed","owner":"Coordinator","clock":"Verified"}
+  ],
+  "capabilities": [
+    {"title":"Closure Guarantee","eyebrow":"Ownership","description":"Every result becomes a case with one accountable owner, a clock per stage, evidence, and a human sign-off.","outcomes":["No unowned handoffs","Visible time limits","Evidence before closure"]},
+    {"title":"Stall Reason Engine","eyebrow":"Listening","description":"When a case stalls, one simple question helps the patient say why. Coordinators respond with context, not assumptions.","outcomes":["Patient-language prompts","Proposed responses","Teach-back confirmation"]},
+    {"title":"Loop Reviews + Delay Map","eyebrow":"Learning","description":"A blameless view of where loops lose patients, by handoff and reason, never by ranking people.","outcomes":["Handoff visibility","Decision latency","System-level learning"]}
+  ],
+  "principles": ["Humans decide.","Blameless by design.","Privacy first.","Verified, not assumed."],
+  "challengeRequirements": ["End-to-end case visibility","Clear ownership and timely progression","Patient-centered communication","Cross-provider coordination","Safe human-governed escalation","Closure and impact measures"]
+}

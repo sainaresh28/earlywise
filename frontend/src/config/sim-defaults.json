@@ -1,0 +1,22 @@
+[
+  {"param_key":"cohort_size","value":3000,"unit":"cases","source_id":"SIM-DEFAULT-01","confidence":"placeholder","notes":"Default cohort size for the simulated comparison."},
+  {"param_key":"urgent_mix","value":0.10,"unit":"fraction","source_id":"SIM-DEFAULT-02","confidence":"placeholder","notes":"Share of urgent cases in the cohort."},
+  {"param_key":"priority_mix","value":0.30,"unit":"fraction","source_id":"SIM-DEFAULT-03","confidence":"placeholder","notes":"Share of priority cases in the cohort."},
+  {"param_key":"routine_mix","value":0.60,"unit":"fraction","source_id":"SIM-DEFAULT-04","confidence":"placeholder","notes":"Share of routine cases in the cohort."},
+  {"param_key":"leak_notify","value":0.05,"unit":"probability","source_id":"SIM-DEFAULT-05","confidence":"placeholder","notes":"Baseline leak probability at result to notification."},
+  {"param_key":"leak_review","value":0.07,"unit":"probability","source_id":"SIM-DEFAULT-06","confidence":"placeholder","notes":"Baseline leak probability at review handoff."},
+  {"param_key":"leak_referral","value":0.15,"unit":"probability","source_id":"SIM-DEFAULT-07","confidence":"placeholder","notes":"Baseline leak probability at referral to appointment."},
+  {"param_key":"leak_care","value":0.04,"unit":"probability","source_id":"SIM-DEFAULT-08","confidence":"placeholder","notes":"Baseline leak probability at care start."},
+  {"param_key":"literacy_adjust","value":0.04,"unit":"delta","source_id":"SIM-DEFAULT-09","confidence":"placeholder","notes":"Added leak probability for low-literacy cases."},
+  {"param_key":"language_adjust","value":0.03,"unit":"delta","source_id":"SIM-DEFAULT-10","confidence":"placeholder","notes":"Added leak probability for non-majority language cases."},
+  {"param_key":"recovery_ownership","value":0.35,"unit":"fraction","source_id":"SIM-DEFAULT-11","confidence":"placeholder","notes":"Recovery from ownership and clocks."},
+  {"param_key":"recovery_reason_response","value":0.25,"unit":"fraction","source_id":"SIM-DEFAULT-12","confidence":"placeholder","notes":"Recovery from reason-based response."},
+  {"param_key":"recovery_teach_back","value":0.15,"unit":"fraction","source_id":"SIM-DEFAULT-13","confidence":"placeholder","notes":"Recovery from teach-back confirmation."},
+  {"param_key":"recovery_human_escalation","value":0.20,"unit":"fraction","source_id":"SIM-DEFAULT-14","confidence":"placeholder","notes":"Recovery from human escalation."},
+  {"param_key":"duration_notify","value":24,"unit":"hours","source_id":"SIM-DEFAULT-15","confidence":"placeholder","notes":"Baseline notification duration."},
+  {"param_key":"duration_review","value":72,"unit":"hours","source_id":"SIM-DEFAULT-16","confidence":"placeholder","notes":"Baseline review duration."},
+  {"param_key":"duration_referral","value":120,"unit":"hours","source_id":"SIM-DEFAULT-17","confidence":"placeholder","notes":"Baseline referral acceptance duration."},
+  {"param_key":"duration_appointment","value":336,"unit":"hours","source_id":"SIM-DEFAULT-18","confidence":"placeholder","notes":"Baseline appointment duration."},
+  {"param_key":"duration_closure","value":720,"unit":"hours","source_id":"SIM-DEFAULT-19","confidence":"placeholder","notes":"Baseline closure duration."},
+  {"param_key":"duration_reduction_clock","value":0.30,"unit":"fraction","source_id":"SIM-DEFAULT-20","confidence":"placeholder","notes":"Duration reduction when clocks fire."}
+]

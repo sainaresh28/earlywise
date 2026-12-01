@@ -1,0 +1,35 @@
+{
+  "result_turnaround_hours": {
+    "BREAST_SCREENING_FOLLOWUP": 72,
+    "COLORECTAL_SCREENING_FOLLOWUP": 120,
+    "LUNG_SCREENING_FOLLOWUP": 48,
+    "default": 96
+  },
+  "delayed_result": {
+    "due_soon_at": 0.75,
+    "supervisor_at": 1.5,
+    "patient_update_at": 1.0
+  },
+  "patient_action_stages": [
+    "PATIENT_NOTIFIED",
+    "REFERRAL_ACCEPTED",
+    "APPOINTMENT_BOOKED"
+  ],
+  "clock_rules": {
+    "warning_at": 0.75,
+    "breach_at": 1.0,
+    "urgent_call_at": 1.25,
+    "unreachable_review_at": 2.0
+  },
+  "appointment": {
+    "day_before_hours": 24,
+    "same_day_hours": 2,
+    "missed_after_hours": 2
+  },
+  "basis": "placeholder",
+  "note": "Illustrative limits for the synthetic workspace. A governance group replaces them with the program's own rules; nothing here is a clinical standard.",
+  "stall_stages": [
+    "PATIENT_NOTIFIED",
+    "APPOINTMENT_BOOKED"
+  ]
+}

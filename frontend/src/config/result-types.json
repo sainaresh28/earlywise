@@ -1,0 +1,5 @@
+[
+  {"result_type_key":"BREAST_SCREENING_FOLLOWUP","name":"Breast screening follow-up","urgency_tier":"priority","description":"Synthetic abnormal screening information requiring documented follow-up.","expected_next_step":"Clinician review and patient notification"},
+  {"result_type_key":"COLORECTAL_SCREENING_FOLLOWUP","name":"Colorectal screening follow-up","urgency_tier":"routine","description":"Synthetic screening information requiring a confirmatory pathway.","expected_next_step":"Patient notification and referral review"},
+  {"result_type_key":"LUNG_SCREENING_FOLLOWUP","name":"Lung screening follow-up","urgency_tier":"urgent","description":"Synthetic screening information requiring timely human review.","expected_next_step":"Clinician review within the urgent clock"}
+]

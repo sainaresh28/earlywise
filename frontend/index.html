@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      /* Runs before anything paints. When the app is opened from the home screen (installed PWA), show the startup splash once per launch. */
+      (function () {
+        try {
+          var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true || /[?&]source=pwa/.test(location.search);
+          var root = document.documentElement;
+          if (standalone) root.classList.add('ew-standalone');
+          if (standalone && !sessionStorage.getItem('ew.boot') && location.pathname.replace(/\/+$/, '') !== '/demo') {
+            sessionStorage.setItem('ew.boot', '1'); root.classList.add('ew-boot');
+            if (!navigator.onLine) root.classList.add('ew-off');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Search and sharing. The build fills __SITE_URL__ (set VITE_SITE_URL) and writes a copy of this page for every public route. -->
+    <title>EARLYWISE · Screening Follow-Up Software That Proves Every Loop Closed</title>
+    <meta name="description" content="EARLYWISE by MEDSKD Labs tracks every abnormal screening result from lab to treatment: clear owners, stage clocks, patient reminders, referral tracking and signed proof of closure." />
+    <meta name="keywords" content="care reliability, screening follow-up, closed-loop follow-up, lost to follow-up, abnormal test result tracking, referral tracking, patient navigation, care coordination software, healthcare audit trail, MEDSKD Labs, EARLYWISE" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="MEDSKD Labs" />
+    <meta name="application-name" content="EARLYWISE" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EARLYWISE" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="EARLYWISE · Screening Follow-Up Software That Proves Every Loop Closed" />
+    <meta property="og:description" content="EARLYWISE by MEDSKD Labs tracks every abnormal screening result from lab to treatment: clear owners, stage clocks, patient reminders, referral tracking and signed proof of closure." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EARLYWISE Care Reliability by MEDSKD Labs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EARLYWISE · Screening Follow-Up Software That Proves Every Loop Closed" />
+    <meta name="twitter:description" content="EARLYWISE by MEDSKD Labs tracks every abnormal screening result from lab to treatment: clear owners, stage clocks, patient reminders, referral tracking and signed proof of closure." />
+    <meta name="twitter:image" content="__SITE_URL__/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": "__SITE_URL__/#org", "name": "MEDSKD Labs", "url": "https://www.medskdlabs.life/", "logo": "__SITE_URL__/logo.png", "slogan": "Smarter Decisions. Earlier Prevention." },
+          { "@type": "WebSite", "@id": "__SITE_URL__/#site", "url": "__SITE_URL__/", "name": "EARLYWISE", "alternateName": "EARLYWISE Care Reliability", "inLanguage": "en", "publisher": { "@id": "__SITE_URL__/#org" } },
+          { "@type": "SoftwareApplication", "@id": "__SITE_URL__/#app", "name": "EARLYWISE Care Reliability", "applicationCategory": "HealthApplication", "operatingSystem": "Web, Android, iOS, Windows, macOS", "url": "__SITE_URL__/", "image": "__SITE_URL__/og.png", "description": "Follow-up software that tracks every abnormal screening result to confirmed care, with named owners, stage clocks, patient reminders, referral tracking and signed proof of closure.", "publisher": { "@id": "__SITE_URL__/#org" } }
+        ]
+      }
+    </script>
+
+    <!-- Installable app (PWA) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0A2A43" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="EARLYWISE" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" />
+    <style>
+      /* Startup splash (installed app only). Pure CSS, so it paints before any JavaScript and works fully offline. */
+      #ew-boot { display: none; }
+      html.ew-boot #ew-boot { display: flex; }
+      #ew-boot { position: fixed; inset: 0; z-index: 2147483000; align-items: center; justify-content: center; flex-direction: column; overflow: hidden; color: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: radial-gradient(70% 55% at 50% 38%, #134F68 0%, #0A2A43 55%, #06182A 100%); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); transition: opacity .55s ease, transform .55s ease; }
+      #ew-boot.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+      #ew-boot .glow { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; animation: ewDrift 6s ease-in-out infinite alternate; }
+      #ew-boot .g1 { width: 46vmax; height: 46vmax; left: -14vmax; top: -12vmax; background: #1A6F8F; }
+      #ew-boot .g2 { width: 38vmax; height: 38vmax; right: -12vmax; bottom: -10vmax; background: #8FD3EA; opacity: .28; animation-delay: -2s; }
+      #ew-boot .grid { position: absolute; inset: 0; opacity: .08; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(circle at 50% 40%, #000, transparent 70%); mask-image: radial-gradient(circle at 50% 40%, #000, transparent 70%); animation: ewGrid 8s linear infinite; }
+      #ew-boot .mark { position: relative; width: 108px; height: 108px; display: grid; place-items: center; }
+      #ew-boot .tile { position: relative; width: 108px; height: 108px; border-radius: 30px; background: #fff; display: grid; place-items: center; box-shadow: 0 26px 60px -16px rgba(0,0,0,.55); animation: ewPop .9s cubic-bezier(.16,1,.3,1) both; }
+      #ew-boot .tile img { width: 76px; height: 76px; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+      #ew-boot .ring { position: absolute; inset: 0; border-radius: 30px; border: 2px solid #8FD3EA; opacity: 0; animation: ewRing 2s ease-out .5s infinite; }
+      #ew-boot .ring.r2 { animation-delay: 1.15s; }
+      #ew-boot .word { margin-top: 26px; height: 34px; width: auto; animation: ewUp .8s cubic-bezier(.16,1,.3,1) .35s both; }
+      #ew-boot .tag { margin: 12px 0 0; padding: 0 24px; text-align: center; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: #8FD3EA; font-weight: 600; animation: ewUp .8s cubic-bezier(.16,1,.3,1) .55s both; }
+      #ew-boot .chips { margin-top: 30px; display: grid; gap: 10px; width: min(300px, 78vw); }
+      #ew-boot .chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; opacity: 0; }
+      #ew-boot .chip i { width: 22px; height: 22px; border-radius: 7px; background: #8FD3EA; color: #0A2A43; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; flex: none; }
+      #ew-boot .c1 { animation: ewInL .7s cubic-bezier(.16,1,.3,1) .85s both; }
+      #ew-boot .c2 { animation: ewInR .7s cubic-bezier(.16,1,.3,1) 1.05s both; }
+      #ew-boot .c3 { animation: ewInL .7s cubic-bezier(.16,1,.3,1) 1.25s both; }
+      #ew-boot .off { display: none; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: #F5A623; color: #0A2A43; font-size: 12px; font-weight: 700; animation: ewUp .6s ease 1.5s both; }
+      html.ew-off #ew-boot .off { display: inline-block; }
+      #ew-boot .bar { position: absolute; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom)); width: 132px; height: 4px; margin-left: -66px; border-radius: 4px; background: rgba(255,255,255,.16); overflow: hidden; }
+      #ew-boot .bar::after { content: ""; position: absolute; inset: 0; width: 45%; border-radius: 4px; background: linear-gradient(90deg, #8FD3EA, #fff); animation: ewBar 1.1s ease-in-out infinite; }
+      #ew-boot .by { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; animation: ewUp .8s ease 1s both; }
+      @keyframes ewPop { 0% { opacity: 0; transform: scale(.4) rotate(-12deg); } 60% { transform: scale(1.08) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+      @keyframes ewRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(2); } }
+      @keyframes ewUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @keyframes ewInL { from { opacity: 0; transform: translateX(-46px); } to { opacity: 1; transform: none; } }
+      @keyframes ewInR { from { opacity: 0; transform: translateX(46px); } to { opacity: 1; transform: none; } }
+      @keyframes ewBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(230%); } }
+      @keyframes ewDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(5vmax, 4vmax) scale(1.12); } }
+      @keyframes ewGrid { from { background-position: 0 0; } to { background-position: 44px 44px; } }
+      @media (prefers-reduced-motion: reduce) { #ew-boot *, #ew-boot { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } #ew-boot .chip { opacity: 1; } }
+    </style>
+    <script>
+      /* Wake the API and open its connection while the app bundle is still downloading.
+         On free hosting the server sleeps when idle, and this hides most of that first-request delay. */
+      (function () {
+        try {
+          var base = "%VITE_API_BASE_URL%";
+          if (!base || base.indexOf("%") === 0) return;
+          base = base.replace(/\/$/, "");
+          var l = document.createElement("link"); l.rel = "preconnect"; l.href = base; l.crossOrigin = ""; document.head.appendChild(l);
+          if (navigator.onLine) fetch(base + "/health", { method: "GET", mode: "cors", cache: "no-store", keepalive: true }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="ew-boot" aria-hidden="true">
+      <div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>
+      <div class="mark"><span class="ring"></span><span class="ring r2"></span><div class="tile"><img src="/logo.png" alt="" width="76" height="76" draggable="false" /></div></div>
+      <img class="word" src="/wordmark-light.png" alt="" height="34" draggable="false" />
+      <p class="tag">Smarter decisions. Earlier prevention.</p>
+      <div class="chips">
+        <div class="chip c1"><i>✓</i>Every loop closed, with proof</div>
+        <div class="chip c2"><i>⏱</i>Clocks, owners and reminders</div>
+        <div class="chip c3"><i>↯</i>Works offline on your device</div>
+      </div>
+      <span class="off">Offline · running from your device</span>
+      <div class="bar"></div>
+      <span class="by">MEDSKD Labs</span>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      /* Hide the splash after its animation has played (a little longer on first paint, shorter if the person prefers reduced motion). */
+      (function () {
+        var el = document.getElementById('ew-boot');
+        if (!el || !document.documentElement.classList.contains('ew-boot')) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () { el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); document.documentElement.classList.remove('ew-boot'); }, 600); }, reduce ? 700 : 2600);
+      })();
+    </script>
+  </body>
+</html>

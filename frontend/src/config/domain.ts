@@ -1,0 +1,20 @@
+import { z } from 'zod';
+import resultTypes from './result-types.json';
+import slaRows from './sla.json';
+import closureRules from './closure-rules.json';
+import stallReasons from './stall-reasons.json';
+
+const urgency = z.enum(['urgent','priority','routine']);
+const stage = z.enum(['RESULT_ISSUED','PATIENT_NOTIFIED','PATIENT_ACKNOWLEDGED','CLINICIAN_REVIEWED','CONFIRMATORY_TESTING','REFERRAL_MADE','REFERRAL_ACCEPTED','APPOINTMENT_BOOKED','APPOINTMENT_ATTENDED','CARE_STARTED','CLOSED']);
+const resultSchema = z.object({ result_type_key:z.string(), name:z.string(), urgency_tier:urgency, description:z.string(), expected_next_step:z.string() });
+const slaSchema = z.object({ urgency, target_stage:stage, limit_hours:z.number(), basis:z.string(), rationale:z.string(), source_id:z.string() });
+const closureSchema = z.object({ closure_type:z.enum(['CARE_RECEIVED','INFORMED_DECLINE','CLINICALLY_SUPERSEDED','TRANSFERRED_OUT','UNREACHABLE_ESCALATED']), required_evidence:z.array(z.string()), clinical_justification:z.string() });
+const stallSchema = z.object({ reason_key:z.enum(['FEAR_ANXIETY','COST_INSURANCE','TIME_WORK','DIDNT_UNDERSTAND','THOUGHT_NOT_SERIOUS','ACCESS_TRANSPORT','FAMILY_CULTURAL','ALREADY_SEEING_OTHER','OTHER']), patient_option_text:z.string(), proposed_response_key:z.string(), assign_to:z.enum(['coordinator','patient_navigator','nurse','clinician']), human_review_required:z.boolean(), rationale:z.string() });
+export const resultConfig = z.array(resultSchema).parse(resultTypes);
+export const slaConfig = z.array(slaSchema).parse(slaRows);
+export const closureConfig = z.array(closureSchema).parse(closureRules);
+export const stallConfig = z.array(stallSchema).parse(stallReasons);
+export type Urgency = z.infer<typeof urgency>;
+export type Stage = z.infer<typeof stage>;
+export type ClosureType = z.infer<typeof closureSchema>['closure_type'];
+export type StallReasonKey = z.infer<typeof stallSchema>['reason_key'];

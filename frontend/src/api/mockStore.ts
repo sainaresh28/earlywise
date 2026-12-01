@@ -1,0 +1,7 @@
+import { appendAuditEvent, seedAuditChain } from '@/domain/audit';
+import { seedCases } from '@/domain/seed';
+import type { AuditEvent, SyntheticCase } from '@/domain/types';
+
+const records = seedCases();
+const chains = new Map<string, AuditEvent[]>();
+export const mockStore = { listCases(): SyntheticCase[] { return [...records]; }, addCase(created: SyntheticCase): SyntheticCase { records.unshift(created); return created; }, nextCaseId(): string { const max = records.reduce((m, r) => Math.max(m, Number(r.id.replace(/\D/g, '')) || 0), 1042); return `EW-${String(max + 1).padStart(4, '0')}`; }, getCase(id: string): SyntheticCase | undefined { return records.find((item) => item.id === id); }, updateCase(updated: SyntheticCase): SyntheticCase { const index = records.findIndex((item) => item.id === updated.id); if (index < 0) throw new Error('Case not found.'); records[index] = updated; return records[index]; }, async getAuditChain(id: string): Promise<AuditEvent[]> { const current = chains.get(id); if (current) return current; const seeded = await seedAuditChain(id); chains.set(id, seeded); return seeded; }, async addAuditEvent(id: string, input: Omit<AuditEvent, 'hash' | 'previousHash'>): Promise<AuditEvent[]> { const current = await this.getAuditChain(id); const next = await appendAuditEvent(current, input); chains.set(id, next); return next; }, tamperAudit(id: string): AuditEvent[] { const current = chains.get(id) ?? []; if (current[1]) current[1] = { ...current[1], action:'Tampered event' }; return current; } };

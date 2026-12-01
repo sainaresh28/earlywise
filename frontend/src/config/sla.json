@@ -1,0 +1,20 @@
+[
+  {"urgency":"urgent","target_stage":"PATIENT_NOTIFIED","limit_hours":2,"basis":"placeholder","rationale":"Protect time-sensitive follow-up.","source_id":"SLA-PLACEHOLDER-01"},
+  {"urgency":"urgent","target_stage":"PATIENT_ACKNOWLEDGED","limit_hours":12,"basis":"placeholder","rationale":"Confirm the patient received the message.","source_id":"SLA-PLACEHOLDER-02"},
+  {"urgency":"urgent","target_stage":"CLINICIAN_REVIEWED","limit_hours":4,"basis":"placeholder","rationale":"Keep review close to result issue.","source_id":"SLA-PLACEHOLDER-03"},
+  {"urgency":"urgent","target_stage":"REFERRAL_ACCEPTED","limit_hours":12,"basis":"placeholder","rationale":"Make receiving ownership visible.","source_id":"SLA-PLACEHOLDER-04"},
+  {"urgency":"urgent","target_stage":"APPOINTMENT_ATTENDED","limit_hours":72,"basis":"placeholder","rationale":"Track the next completed care step.","source_id":"SLA-PLACEHOLDER-05"},
+  {"urgency":"urgent","target_stage":"CARE_STARTED","limit_hours":168,"basis":"placeholder","rationale":"Verify the loop reaches care.","source_id":"SLA-PLACEHOLDER-06"},
+  {"urgency":"priority","target_stage":"PATIENT_NOTIFIED","limit_hours":8,"basis":"placeholder","rationale":"Protect timely follow-up.","source_id":"SLA-PLACEHOLDER-07"},
+  {"urgency":"priority","target_stage":"PATIENT_ACKNOWLEDGED","limit_hours":48,"basis":"placeholder","rationale":"Confirm the patient received the message.","source_id":"SLA-PLACEHOLDER-08"},
+  {"urgency":"priority","target_stage":"CLINICIAN_REVIEWED","limit_hours":24,"basis":"placeholder","rationale":"Keep review visible.","source_id":"SLA-PLACEHOLDER-09"},
+  {"urgency":"priority","target_stage":"REFERRAL_ACCEPTED","limit_hours":48,"basis":"placeholder","rationale":"Make receiving ownership visible.","source_id":"SLA-PLACEHOLDER-10"},
+  {"urgency":"priority","target_stage":"APPOINTMENT_ATTENDED","limit_hours":168,"basis":"placeholder","rationale":"Track the next completed care step.","source_id":"SLA-PLACEHOLDER-11"},
+  {"urgency":"priority","target_stage":"CARE_STARTED","limit_hours":336,"basis":"placeholder","rationale":"Verify the loop reaches care.","source_id":"SLA-PLACEHOLDER-12"},
+  {"urgency":"routine","target_stage":"PATIENT_NOTIFIED","limit_hours":24,"basis":"placeholder","rationale":"Keep routine outreach visible.","source_id":"SLA-PLACEHOLDER-13"},
+  {"urgency":"routine","target_stage":"PATIENT_ACKNOWLEDGED","limit_hours":72,"basis":"placeholder","rationale":"Confirm the patient received the message.","source_id":"SLA-PLACEHOLDER-14"},
+  {"urgency":"routine","target_stage":"CLINICIAN_REVIEWED","limit_hours":72,"basis":"placeholder","rationale":"Keep review visible.","source_id":"SLA-PLACEHOLDER-15"},
+  {"urgency":"routine","target_stage":"REFERRAL_ACCEPTED","limit_hours":120,"basis":"placeholder","rationale":"Make receiving ownership visible.","source_id":"SLA-PLACEHOLDER-16"},
+  {"urgency":"routine","target_stage":"APPOINTMENT_ATTENDED","limit_hours":336,"basis":"placeholder","rationale":"Track the next completed care step.","source_id":"SLA-PLACEHOLDER-17"},
+  {"urgency":"routine","target_stage":"CARE_STARTED","limit_hours":720,"basis":"placeholder","rationale":"Verify the loop reaches care.","source_id":"SLA-PLACEHOLDER-18"}
+]

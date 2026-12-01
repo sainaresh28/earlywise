@@ -1,0 +1,40 @@
+EARLYWISE Care Reliability
+Copyright (c) 2026 Sai Naresh (MEDSKD Labs). All rights reserved.
+
+This repository is published so that reviewers, evaluators and other
+interested people can read and assess the work. Publishing it does not
+give anyone ownership of it or a licence to reuse it.
+
+PERMITTED, without asking:
+  - Viewing and reading the source code, documentation and data in this
+    repository.
+  - Cloning or downloading the repository to a personal machine for the
+    sole purpose of evaluating, reviewing or judging the project (for
+    example as part of the Future Health Challenge review).
+  - Quoting short excerpts, with attribution to "EARLYWISE by MEDSKD Labs",
+    in reviews, articles or academic discussion.
+
+NOT PERMITTED, without prior written permission from Sai Naresh (MEDSKD Labs):
+  - Copying, modifying, adapting or translating the code, designs, text,
+    models or documentation, in whole or in part.
+  - Using any part of this work in another project, product, service,
+    competition entry or submission, whether commercial or not.
+  - Distributing, publishing, sublicensing, selling or hosting this work
+    or any derivative of it.
+  - Using the EARLYWISE or MEDSKD Labs names, logo or branding in a way
+    that suggests endorsement or origin.
+  - Using the code, data or models to train or fine-tune machine learning
+    systems.
+
+All patient, provider and result data in this repository is synthetic.
+Nothing here is a medical device, clinical advice or a regulatory claim.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY LAW, SAI NARESH AND MEDSKD LABS ARE NOT LIABLE
+FOR ANY CLAIM OR DAMAGES ARISING FROM ITS USE.
+
+Third-party libraries used by this project remain under their own
+licences. This notice applies only to the original work of Sai Naresh (MEDSKD Labs).
+
+To request permission, open an issue in this repository or contact
+Sai Naresh (MEDSKD Labs).

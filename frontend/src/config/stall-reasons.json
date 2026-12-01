@@ -1,0 +1,11 @@
+[
+  {"reason_key":"FEAR_ANXIETY","patient_option_text":"I feel worried or afraid","proposed_response_key":"CALM_EXPLANATION_NURSE_CALL","assign_to":"nurse","human_review_required":true,"rationale":"Offer a calm explanation and a human call."},
+  {"reason_key":"COST_INSURANCE","patient_option_text":"I cannot afford it or I am unsure about coverage","proposed_response_key":"COVERAGE_NAVIGATOR_OFFER","assign_to":"patient_navigator","human_review_required":true,"rationale":"Offer coverage information and a navigator."},
+  {"reason_key":"TIME_WORK","patient_option_text":"I cannot find a time that works","proposed_response_key":"EVENING_TELECONSULT_OPTIONS","assign_to":"coordinator","human_review_required":false,"rationale":"Offer evening and remote options."},
+  {"reason_key":"DIDNT_UNDERSTAND","patient_option_text":"I did not understand what happens next","proposed_response_key":"PLAIN_LANGUAGE_TEACH_BACK","assign_to":"nurse","human_review_required":true,"rationale":"Explain in plain language and repeat teach-back."},
+  {"reason_key":"THOUGHT_NOT_SERIOUS","patient_option_text":"I did not think it was serious","proposed_response_key":"SCREENING_INFORMATION_EXPLANATION","assign_to":"clinician","human_review_required":true,"rationale":"Clarify that screening information is not a diagnosis."},
+  {"reason_key":"ACCESS_TRANSPORT","patient_option_text":"Getting there is difficult","proposed_response_key":"TRANSPORT_ACCESS_OPTIONS","assign_to":"patient_navigator","human_review_required":true,"rationale":"Offer access and transport support."},
+  {"reason_key":"FAMILY_CULTURAL","patient_option_text":"I need family or cultural support first","proposed_response_key":"PREFERRED_SUPPORT_PERSON","assign_to":"patient_navigator","human_review_required":true,"rationale":"Respect the support context and preferred language."},
+  {"reason_key":"ALREADY_SEEING_OTHER","patient_option_text":"I am already seeing another care team","proposed_response_key":"COORDINATE_EXISTING_TEAM","assign_to":"coordinator","human_review_required":true,"rationale":"Coordinate with the existing care team."},
+  {"reason_key":"OTHER","patient_option_text":"Something else is getting in the way","proposed_response_key":"HUMAN_FOLLOW_UP","assign_to":"coordinator","human_review_required":true,"rationale":"Create a human follow-up item."}
+]

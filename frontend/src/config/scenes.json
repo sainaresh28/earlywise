@@ -1,0 +1,10 @@
+[
+  {"scene_no":1,"caption":"Day 0 — Amina's result is issued","narration":"A screening result leaves the laboratory. Without the system, nobody is assigned.","expected_state":"RESULT_ISSUED","duration_sec":10},
+  {"scene_no":2,"caption":"Without: silence begins","narration":"The result sits unseen. No owner, no clock. With the system: a coordinator is assigned and a clock starts.","expected_state":"PATIENT_NOTIFIED","duration_sec":10},
+  {"scene_no":3,"caption":"With: plain-language message and teach-back","narration":"Amina receives a calm, plain-language message. She passes a teach-back check. Without: she was never told.","expected_state":"PATIENT_ACKNOWLEDGED","duration_sec":10},
+  {"scene_no":4,"caption":"With: clinician reviews and refers","narration":"A clinician reviews and makes a referral. Without: the result was never reviewed.","expected_state":"REFERRAL_MADE","duration_sec":10},
+  {"scene_no":5,"caption":"With: receiving provider accepts","narration":"The specialist accepts ownership. Without: the referral disappeared between systems.","expected_state":"REFERRAL_ACCEPTED","duration_sec":10},
+  {"scene_no":6,"caption":"With: stall detected — she can't afford it","narration":"The clock nears its limit. A stall is detected. Amina taps 'I can't afford it.' A navigator is proposed.","expected_state":"APPOINTMENT_BOOKED","duration_sec":10},
+  {"scene_no":7,"caption":"With: she attends and care starts","narration":"A coordinator accepts the navigator. Amina attends her appointment. Care starts.","expected_state":"CARE_STARTED","duration_sec":10},
+  {"scene_no":8,"caption":"With: verified ending","narration":"A clinician signs off with evidence. The audit chain verifies with a green check. The loop is closed.","expected_state":"CLOSED","duration_sec":10}
+]
